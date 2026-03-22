@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Billing Dashboard</title>
+
+    <style>
+         .preventcopy {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Chrome/Safari/Opera */
+    -khtml-user-select: none; /* Konqueror */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently not supported by any browser */
+  }
+    
+
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            background-color: #EEAECA;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 800px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+             display: flex;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        input,
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Button Group for FTL, Touring, Trailer */
+        .type-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .type-btn {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .type-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .type-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .flex-1 {
+            flex: 1;
+        }
+
+        button.submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            height: 43px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            margin-top: 45px;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #a0bdd9;
+            text-align: left;
+            padding: 12px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #a7c5e2;
+        }
+
+        .billing-val {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .btn {
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        /* This class will be added by JavaScript */
+        .btn.active {
+            background-color: #007bff;
+            /* Blue */
+            color: white;
+            border-color: #007bff;
+        }
+
+        .collapsible {
+            width: 300px;
+            overflow: hidden;
+        }
+
+        /* Hide the actual checkbox */
+        .toggle-input {
+            display: none;
+        }
+
+        .toggle-label {
+            display: block;
+            padding: 10px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        details {
+            border: 1px solid #634e4e;
+    padding: 7px;
+    border-radius: 12px;
+    margin-top: 53px;
+    width: 97px;
+    background-color: #bbd9c9;
+}
+        
+
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+            text-align: center;
+    
+            /* Removes the default arrow in some browsers */
+        }
+
+        /* Optional: Add a custom arrow or icon */
+        summary::marker {
+            color: blue;
+        }
+
+        @media (max-width: 768px) {
+  .my-div {
+    width: 100%;
+  }
+}
+        
+    </style>
+</head>
+
+<body >
+
+    </div >
+
+         <div class="container ">
+        <div class="form-group">
+            <label style="font-size: 30px;">GET TRANSPORT VEHICLE DISTANCE BY BILLING VALUE</label>
+        </div>
+
+        <label>Vehicle Category</label>
+        <div class="type-selector button-group">
+            <button class="type-btn"> FTL</button>
+            <button class="type-btn ">TOURUS</button>
+            <button class="type-btn ">TRAILER</button>
+        </div>
+
+        <div class="row">
+            <div class="form-group flex-1">
+                <label>KM (Distance)</label>
+                <input type="number" placeholder="" id="inputBox1">
+            </div>
+            <div class="form-group button-group" id="myDiv">
+                <button class="type-btn btn " onclick="ftl()">FTL</button>
+                <button class="type-btn btn " onclick="tourus()">TOURUS</button>
+                <button class="type-btn  btn" onclick="ftrailertl()">TRAILER</button>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Distance</th>
+                    <th>Zone</th>
+                    <th>Rate</th>
+                    <th>Billing Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="dts"></td>
+                    <td id="zone"></td>
+                    <td id="rate"></td>
+                    <td class="billing-val" id="bvalue"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <details>
+            <summary>Create By</summary>
+            <p>Bharat Suryawanshi !</p>
+        </details>
+         </div>
+         
+        
+    <div>
+
+        
+    
+
+
+
+
+
+    <Script>
+
+
+        function ftl() {
+            console.log("ftl")
+            const kmvalue = document.getElementById("inputBox1").value;
+            console.log(kmvalue)
+            if (kmvalue >= 1 & kmvalue <= 250) {
+                let rate = 40
+                document.getElementById("dts").innerHTML = "0-250"
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "FTL"
+
+            } else if (kmvalue >= 251 & kmvalue <= 400) {
+                console.log("251")
+                document.getElementById("dts").innerHTML = "251-400"
+                let rate = 40
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+
+            } else if (kmvalue >= 401 & kmvalue <= 550) {
+                console.log("401-550")
+                document.getElementById("dts").innerHTML = "401-550"
+                let rate = 38
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 551 & kmvalue <= 700) {
+                document.getElementById("dts").innerHTML = "551-700"
+                let rate = 38
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+
+            } else if (kmvalue >= 701 & kmvalue <= 850) {
+                document.getElementById("dts").innerHTML = "701-850"
+                let rate = 36
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 851 & kmvalue <= 1000) {
+                document.getElementById("dts").innerHTML = "851-1000"
+                let rate = 36
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1001 & kmvalue <= 1200) {
+                document.getElementById("dts").innerHTML = "1001-1200"
+                let rate = 34
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1201 & kmvalue <= 1400) {
+                document.getElementById("dts").innerHTML = "1201-1400"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1401 & kmvalue <= 1600) {
+                document.getElementById("dts").innerHTML = "1401-1600"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1601 & kmvalue <= 1800) {
+                document.getElementById("dts").innerHTML = "1601-1800"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1801 & kmvalue <= 2000) {
+                document.getElementById("dts").innerHTML = "701-850"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2001 & kmvalue <= 2200) {
+                document.getElementById("dts").innerHTML = "2001-2200"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 2201 & kmvalue <= 2400) {
+                document.getElementById("dts").innerHTML = "2201-2400"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2401 & kmvalue <= 2600) {
+                document.getElementById("dts").innerHTML = "2401-2600"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2601 & kmvalue <= 2800) {
+                document.getElementById("dts").innerHTML = "2601-2800"
+                let rate = 30
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2801 & kmvalue <= 3000) {
+                document.getElementById("dts").innerHTML = "2801-3000"
+                let rate = 30
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 3001 & kmvalue <= 3200) {
+                document.getElementById("dts").innerHTML = "3001-3200"
+                let rate = 28
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 3201 & kmvalue <= 3400) {
+                document.getElementById("dts").innerHTML = "3001-3200"
+                let rate = 28
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else {
+
+                console.log(alert("Please enter a number from 1 to 3400"))
+
+            }
+
+        }
+
+        function tourus() {
+            const kmvalue = document.getElementById("inputBox1").value;
+            console.log(kmvalue)
+            if (kmvalue >= 1 & kmvalue <= 250) {
+                let rate = 40
+                document.getElementById("dts").innerHTML = "0-250"
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "TOURUS"
+
+            } else if (kmvalue >= 251 & kmvalue <= 400) {
+                document.getElementById("dts").innerHTML = "251-400"
+                let rate = 40
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 401 & kmvalue <= 550) {
+                console.log("401-550")
+                document.getElementById("dts").innerHTML = "401-550"
+                let rate = 38
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 551 & kmvalue <= 700) {
+                document.getElementById("dts").innerHTML = "551-700"
+                let rate = 38
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+
+            } else if (kmvalue >= 701 & kmvalue <= 850) {
+                document.getElementById("dts").innerHTML = "701-850"
+                let rate = 36
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 851 & kmvalue <= 1000) {
+                document.getElementById("dts").innerHTML = "851-1000"
+                let rate = 36
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1001 & kmvalue <= 1200) {
+                document.getElementById("dts").innerHTML = "1001-1200"
+                let rate = 34
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1201 & kmvalue <= 1400) {
+                document.getElementById("dts").innerHTML = "1201-1400"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1401 & kmvalue <= 1600) {
+                document.getElementById("dts").innerHTML = "1401-1600"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1601 & kmvalue <= 1800) {
+                document.getElementById("dts").innerHTML = "1601-1800"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1801 & kmvalue <= 2000) {
+                document.getElementById("dts").innerHTML = "701-850"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2001 & kmvalue <= 2200) {
+                document.getElementById("dts").innerHTML = "2001-2200"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 2201 & kmvalue <= 2400) {
+                document.getElementById("dts").innerHTML = "2201-2400"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2401 & kmvalue <= 2600) {
+                document.getElementById("dts").innerHTML = "2401-2600"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2601 & kmvalue <= 2800) {
+                document.getElementById("dts").innerHTML = "2601-2800"
+                let rate = 30
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2801 & kmvalue <= 3000) {
+                document.getElementById("dts").innerHTML = "2801-3000"
+                let rate = 30
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 3001 & kmvalue <= 3200) {
+                document.getElementById("dts").innerHTML = "3001-3200"
+                let rate = 28
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 3201 & kmvalue <= 3400) {
+                document.getElementById("dts").innerHTML = "3001-3200"
+                let rate = 28
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else {
+
+                console.log(alert("Please enter a number from 1 to 3400"))
+            }
+
+        }
+
+        function ftrailertl() {
+            const kmvalue = document.getElementById("inputBox1").value;
+            console.log(kmvalue)
+            if (kmvalue >= 1 & kmvalue <= 250) {
+                let rate = 40
+                document.getElementById("dts").innerHTML = "0-250"
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "TRAILER"
+
+            } else if (kmvalue >= 251 & kmvalue <= 400) {
+                document.getElementById("dts").innerHTML = "251-400"
+                let rate = 40
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 401 & kmvalue <= 550) {
+                console.log("401-550")
+                document.getElementById("dts").innerHTML = "401-550"
+                let rate = 38
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 551 & kmvalue <= 700) {
+                document.getElementById("dts").innerHTML = "551-700"
+                let rate = 38
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+
+            } else if (kmvalue >= 701 & kmvalue <= 850) {
+                document.getElementById("dts").innerHTML = "701-850"
+                let rate = 36
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 851 & kmvalue <= 1000) {
+                document.getElementById("dts").innerHTML = "851-1000"
+                let rate = 36
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1001 & kmvalue <= 1200) {
+                document.getElementById("dts").innerHTML = "1001-1200"
+                let rate = 34
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1201 & kmvalue <= 1400) {
+                document.getElementById("dts").innerHTML = "1201-1400"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1401 & kmvalue <= 1600) {
+                document.getElementById("dts").innerHTML = "1401-1600"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1601 & kmvalue <= 1800) {
+                document.getElementById("dts").innerHTML = "1601-1800"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 1801 & kmvalue <= 2000) {
+                document.getElementById("dts").innerHTML = "701-850"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2001 & kmvalue <= 2200) {
+                document.getElementById("dts").innerHTML = "2001-2200"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 2201 & kmvalue <= 2400) {
+                document.getElementById("dts").innerHTML = "2201-2400"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2401 & kmvalue <= 2600) {
+                document.getElementById("dts").innerHTML = "2401-2600"
+                let rate = 33
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2601 & kmvalue <= 2800) {
+                document.getElementById("dts").innerHTML = "2601-2800"
+                let rate = 30
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 2801 & kmvalue <= 3000) {
+                document.getElementById("dts").innerHTML = "2801-3000"
+                let rate = 30
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+
+            } else if (kmvalue >= 3001 & kmvalue <= 3200) {
+                document.getElementById("dts").innerHTML = "3001-3200"
+                let rate = 28
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else if (kmvalue >= 3201 & kmvalue <= 3400) {
+                document.getElementById("dts").innerHTML = "3001-3200"
+                let rate = 28
+                let c = kmvalue * rate
+                document.getElementById("bvalue").innerHTML = c
+                document.getElementById("rate").innerHTML = rate
+                document.getElementById("zone").innerHTML = "west zone"
+
+            } else {
+
+                console.log(alert("Please enter a number from 1 to 3400"))
+            }
+
+        }
+
+
+
+        const buttons = document.querySelectorAll('.btn');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', function () {
+                // 1. Remove 'active' class from all buttons
+                buttons.forEach(btn => btn.classList.remove('active'));
+
+                // 2. Add 'active' class to the clicked button
+                this.classList.add('active');
+            });
+        });
+
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    alert("Right-click is disabled to protect content."); // Optional alert message
+  });
+    </Script>
+
+
+
+</body>
+
+</html>
